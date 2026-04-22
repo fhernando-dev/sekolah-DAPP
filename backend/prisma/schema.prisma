@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Siswa {
+  id        Int      @id @default(autoincrement())
+  alamat    String   @unique @db.VarChar(42)
+  nis       String
+  nama      String
+  aktif     Boolean  @default(true)
+  nilai     Nilai[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("siswa")
+}
+
+model Nilai {
+  id          String   @id @default(uuid())
+  idNilai     String   @unique
+  alamatSiswa String   @db.VarChar(42)
+  siswa       Siswa    @relation(fields: [alamatSiswa], references: [alamat])
+  mapel       String
+  nilaiAngka  Int
+  predikat    String
+  timestamp   Int
+  createdAt   DateTime @default(now())
+
+  @@map("nilai")
+}
